@@ -283,25 +283,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .ftxt h3.t-cosme{color:#A11B44}:root:not([data-theme="dark"]) .ftxt h3.t-tawa-tlan{color:#BE1622}:root:not([data-theme="dark"]) .ftxt h3.t-sobremesa{color:#E9521F}}
 :root[data-theme="light"] .ftxt h3.t-cosme{color:#A11B44}:root[data-theme="light"] .ftxt h3.t-tawa-tlan{color:#BE1622}:root[data-theme="light"] .ftxt h3.t-sobremesa{color:#E9521F}
 
-/* hire me: a bar of contact tiles; a tile unfolds into its own panel */
-.hire{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:45;width:340px;height:54px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);font-family:var(--body)}
+/* hire me: one rounded pill; tapping it unfolds the contact circles, and each circle unfolds into its contact */
+.hire{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:45;height:54px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);font-family:var(--body)}
 .hire.show{opacity:1;transform:none;pointer-events:auto}
-.hb-row{position:absolute;inset:0;display:flex;gap:4px;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.hb-row{display:flex;flex-direction:row-reverse;align-items:center;height:100%;gap:0;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
 .hb-lab,.hb-t,.hb-pane{background:var(--fg);color:var(--bg)}
-.hb-lab{flex:1;display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--body);letter-spacing:.06em;text-transform:uppercase}
-.hb-t{all:unset;box-sizing:border-box;width:58px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--fg);color:var(--bg);transition:background-color .2s,color .2s}
+.hb-lab{all:unset;box-sizing:border-box;height:54px;padding:0 26px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--fg);color:var(--bg);font:700 15px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:background-color .2s,color .2s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.hb-lab::after{content:"";width:0;transition:width .35s}
+.hire.exp .hb-lab::after{content:":";width:.4em}
+.hb-lab:hover{background:var(--accent);color:#0A0A0A}
+.hb-t{all:unset;box-sizing:border-box;width:0;height:54px;border-radius:999px;margin-right:0;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--fg);color:var(--bg);opacity:0;transform:scale(.6);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:width .38s cubic-bezier(.2,.8,.2,1),margin .38s cubic-bezier(.2,.8,.2,1),opacity .25s,transform .38s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+.hire.exp .hb-t{width:54px;margin-right:8px;opacity:1;transform:none}
+.hire.exp .hb-t:nth-of-type(3){transition-delay:0s,0s,.02s,0s,0s,0s}
+.hire.exp .hb-t:nth-of-type(2){transition-delay:.05s,.05s,.07s,.05s,0s,0s}
+.hire.exp .hb-t:nth-of-type(1){transition-delay:.1s,.1s,.12s,.1s,0s,0s}
 .hb-tx{font:700 19px/1 var(--body);letter-spacing:-.02em}
 .hb-t:hover,.hb-t:focus-visible{background:var(--accent);color:#0A0A0A}
-.hb-t:focus-visible,.hb-back:focus-visible,.hb-val:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hb-pane{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 16px 0 6px;clip-path:inset(0 0 0 100%);transition:clip-path .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hb-t:focus-visible,.hb-lab:focus-visible,.hb-back:focus-visible,.hb-val:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hb-pane{position:absolute;top:0;bottom:0;right:0;width:100%;min-width:320px;border-radius:999px;display:flex;align-items:center;gap:12px;padding:0 22px 0 8px;clip-path:inset(0 0 0 100% round 999px);transition:clip-path .4s cubic-bezier(.2,.8,.2,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .hire.open .hb-row{opacity:0;transform:translateX(-14px);pointer-events:none}
-.hire.open .hb-pane{clip-path:inset(0 0 0 0);pointer-events:auto}
-.hb-back{all:unset;box-sizing:border-box;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.75}.hb-back:hover{opacity:1}
+.hire.open .hb-pane{clip-path:inset(0 0 0 0 round 999px);pointer-events:auto}
+.hb-back{all:unset;box-sizing:border-box;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.75}.hb-back:hover{opacity:1}
 .hb-ic{display:flex;align-items:center;font:700 19px/1 var(--body)}
 .hb-val{all:unset;cursor:pointer;font:600 15px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;border-bottom:1px solid transparent}
 .hb-val:hover{border-bottom-color:currentColor}
 .hb-val.ok{border-bottom-color:transparent}
-@media (max-width:520px){.hire{width:min(320px,calc(100vw - 32px));height:50px}.hb-t{width:52px}.hb-lab{font-size:14px}.hb-val{font-size:14px}}
+@media (max-width:520px){.hire{height:50px}.hb-lab{height:50px;padding:0 20px;font-size:14px}.hb-t{height:50px}.hire.exp .hb-t{width:50px;margin-right:6px}.hb-pane{min-width:min(320px,calc(100vw - 32px))}.hb-val{font-size:14px}}
 @media print{.hire{display:none}}
 </style>
 </head>
@@ -397,7 +404,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </main>
 <div class="hire" id="hire" role="group" aria-label="Hire me">
   <div class="hb-row">
-    <span class="hb-lab">Hire me:</span>
+    <button type="button" class="hb-lab" aria-expanded="false" aria-controls="hire">Hire me</button>
     <button type="button" class="hb-t" data-p="mail" aria-label="Email" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></button>
     <button type="button" class="hb-t hb-tx" data-p="in" aria-label="LinkedIn" aria-expanded="false">in</button>
     <button type="button" class="hb-t hb-tx" data-p="be" aria-label="Behance" aria-expanded="false">Bē</button>
@@ -654,7 +661,7 @@ document.getElementById("copy").addEventListener("click",e=>{const btn=e.current
   ms.forEach(m=>io.observe(m))})();
 /* hire me: appears after the hero, steps aside at the contact section; each tile unfolds into its contact */
 (()=>{const h=document.getElementById("hire"),hero=document.getElementById("hero"),ct=document.getElementById("contact"),pane=document.getElementById("hbp"),ic=pane.querySelector(".hb-ic"),back=pane.querySelector(".hb-back");let pastHero=false,atContact=false,rt=0,val=null,cur=null;
-  const upd=()=>{const on=pastHero&&!atContact;h.classList.toggle("show",on);if(!on)close()};
+  const upd=()=>{const on=pastHero&&!atContact;h.classList.toggle("show",on);if(!on){close();h.classList.remove("exp")}};
   const sc=()=>{pastHero=scrollY>hero.offsetHeight*.6;upd()};addEventListener("scroll",sc,{passive:true});sc();
   if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{atContact=e.isIntersecting;upd()},{threshold:.15}).observe(ct);
   const mail=document.getElementById("email").textContent.trim();
@@ -665,12 +672,15 @@ document.getElementById("copy").addEventListener("click",e=>{const btn=e.current
       b.addEventListener("click",()=>{const done=()=>{b.classList.add("ok");b.textContent="Copied ✓";clearTimeout(rt);rt=setTimeout(()=>{b.classList.remove("ok");b.textContent=p.txt},1800)};
         try{navigator.clipboard.writeText(p.txt).then(done,()=>{location.href="mailto:"+p.txt})}catch(_){location.href="mailto:"+p.txt}})}
     val.className="hb-val";clearTimeout(rt);pane.appendChild(val);
-    h.querySelectorAll(".hb-t").forEach(t=>t.setAttribute("aria-expanded",t.dataset.p===k));h.classList.add("open");setTimeout(()=>val&&val.focus({preventScroll:true}),60)}
-  function close(){if(!h.classList.contains("open"))return;h.classList.remove("open");h.querySelectorAll(".hb-t").forEach(t=>t.setAttribute("aria-expanded","false"));const t=cur&&h.querySelector(`.hb-t[data-p="${cur}"]`);cur=null;if(t&&h.contains(document.activeElement))t.focus({preventScroll:true})}
+    h.querySelectorAll(".hb-t").forEach(t=>t.setAttribute("aria-expanded",t.dataset.p===k));h.style.width=h.querySelector(".hb-row").offsetWidth+"px";h.classList.add("open");setTimeout(()=>val&&val.focus({preventScroll:true}),60)}
+  function close(){if(!h.classList.contains("open"))return;h.classList.remove("open");h.style.width="";h.querySelectorAll(".hb-t").forEach(t=>t.setAttribute("aria-expanded","false"));const t=cur&&h.querySelector(`.hb-t[data-p="${cur}"]`);cur=null;if(t&&h.contains(document.activeElement))t.focus({preventScroll:true})}
+  const lab=h.querySelector(".hb-lab");
+  const expand=on=>{h.classList.toggle("exp",on);lab.setAttribute("aria-expanded",on);h.querySelectorAll(".hb-t").forEach(t=>t.tabIndex=on?0:-1)};expand(false);
+  lab.addEventListener("click",()=>expand(!h.classList.contains("exp")));
   h.querySelectorAll(".hb-t").forEach(t=>t.addEventListener("click",()=>open(t.dataset.p)));
   back.addEventListener("click",close);
-  addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-  document.addEventListener("pointerdown",e=>{if(!h.contains(e.target))close()})})();
+  addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(h.classList.contains("open"))close();else expand(false)});
+  document.addEventListener("pointerdown",e=>{if(!h.contains(e.target)){close();expand(false)}})})();
 
 /* featured covers: each animation plays once when its case comes into view, stops on its best frame (which is the cover), and replays on hover */
 (()=>{const vs=[...document.querySelectorAll(".fvid")];if(!vs.length)return;
