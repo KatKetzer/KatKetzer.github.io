@@ -310,6 +310,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .hb-val.ok{border-bottom-color:transparent}
 @media (max-width:520px){.hire{height:50px}.hb-lab{height:50px;padding:0 20px;font-size:14px}.hb-t{height:50px}.hire.exp .hb-t{width:50px;margin-right:6px}.hb-pane{min-width:min(320px,calc(100vw - 32px))}.hb-val{font-size:14px}}
 @media print{.hire{display:none}}
+
+/* list: the work you're on takes its own colour (from its cover) */
+:root{--c-alpheka:#B48CC0;--c-included:#C36BD6;--c-meson:#C9A27E;--c-bola-de-oro:#D4A86A;--c-brunch:#FFC809}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--c-alpheka:#5A3D61;--c-included:#761F87;--c-meson:#6B4A3A;--c-bola-de-oro:#8A6236;--c-brunch:#9C7600}}
+:root[data-theme="light"]{--c-alpheka:#5A3D61;--c-included:#761F87;--c-meson:#6B4A3A;--c-bola-de-oro:#8A6236;--c-brunch:#9C7600}
+.ilist button.on .t{color:var(--tc,var(--fg))}
 </style>
 </head>
 <body>
@@ -591,7 +597,7 @@ feats.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)ope
 const ilist=document.getElementById("ilist"),fimgs=document.getElementById("fimgs"),fsyn=document.getElementById("fsyn"),ftg=document.getElementById("ftg"),fmeta=fsyn.parentElement;
 if(!IMG.cosme)IMG.cosme=phCover("La Cosmetiquería","Rebrand · Design system · 2026");
 const REST=[3,4,5,6,7];
-ilist.innerHTML=REST.map((wi,n)=>{const w=W[wi];return `<li><button type="button" data-i="${wi}"><span class="t">${esc(w[0])}</span><span class="k">${esc(w[3])}</span></button></li>`}).join("");
+ilist.innerHTML=REST.map((wi,n)=>{const w=W[wi];return `<li><button type="button" data-i="${wi}"><span class="t" style="--tc:var(--c-${w[2]})">${esc(w[0])}</span><span class="k">${esc(w[3])}</span></button></li>`}).join("");
 fimgs.innerHTML=REST.map(wi=>`<img src="${IMG[W[wi][2]]}" alt="${esc(W[wi][0])} cover" data-i="${wi}" loading="lazy">`).join("");
 const ibtn=[...ilist.querySelectorAll("button")],iimg=[...fimgs.children];let sel=-1,swapT=0;
 function pick(wi){if(sel===wi)return;sel=wi;ibtn.forEach(b=>b.classList.toggle("on",+b.dataset.i===wi));iimg.forEach(im=>im.classList.toggle("on",+im.dataset.i===wi));
