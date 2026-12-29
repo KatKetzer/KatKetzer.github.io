@@ -63,7 +63,7 @@ header.top.away{transform:translateY(calc(-100% - env(safe-area-inset-top,0px)))
 .hnav{display:flex;align-items:center;gap:28px}
 .hnav a{text-decoration:none;color:var(--muted);transition:color .2s}
 .hnav a:hover,.hnav a[aria-current="true"]{color:var(--fg)}
-.avail{display:flex;align-items:center;gap:8px}
+.avail{display:flex;align-items:center;gap:8px;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}.avail:hover{border-bottom-color:currentColor}
 .live{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,191,175,.55)}70%{box-shadow:0 0 0 9px rgba(61,191,175,0)}100%{box-shadow:0 0 0 0 rgba(61,191,175,0)}}
 .tbtn,.menu-btn{font:500 13px var(--body);letter-spacing:.07em;text-transform:uppercase;background:none;color:var(--fg);border:1px solid var(--line-2);padding:8px 12px;cursor:pointer;transition:border-color .2s,background .2s}
@@ -316,6 +316,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--c-alpheka:#5A3D61;--c-included:#761F87;--c-meson:#6B4A3A;--c-bola-de-oro:#8A6236;--c-brunch:#9C7600}}
 :root[data-theme="light"]{--c-alpheka:#5A3D61;--c-included:#761F87;--c-meson:#6B4A3A;--c-bola-de-oro:#8A6236;--c-brunch:#9C7600}
 .ilist button.on .t{color:var(--tc,var(--fg))}
+.hnav a.avail{color:var(--accent-ink)}.hnav a.avail:hover{color:var(--accent-ink)}
 </style>
 </head>
 <body>
@@ -323,7 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <header class="top gut" id="hdr"><div class="wrap hbar">
   <a class="mark" href="#top"><i></i>Kat González</a>
   <nav class="hnav" aria-label="Sections">
-    <span class="avail mono acc">Available</span>
+    <a class="avail mono acc" href="#contact">Work with me</a>
     <span class="clk mono muted" id="clk" title="My time and London time"><span>Mexico <b id="tmx">--:--</b></span><span>London <b id="tld">--:--</b></span></span>
     <a class="mono ln" href="#work">Work</a>
     <a class="mono ln" href="#about">About</a>
