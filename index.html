@@ -268,17 +268,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 /* marker highlight */
 .mk{background:linear-gradient(transparent 34%,color-mix(in srgb,var(--accent) 50%,transparent) 34%,color-mix(in srgb,var(--accent) 50%,transparent) 100%) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.2s cubic-bezier(.2,.8,.2,1)}
 .mk.on{background-size:100% 100%}
-/* hire pill */
-@media (max-width:520px){}
-@media print{}
 
 .fcover{position:relative}
 .fvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;pointer-events:none}
 .fcover.playing .fvid{opacity:1}
 
-/* marker words: HIRE ME / AVAILABLE */
-
-.avail .hire .hire.ok /* the three lead cases wear their own brand colour */
+/* the three lead cases wear their own brand colour */
 .ftxt h3.t-cosme{color:#E0668B}.ftxt h3.t-tawa-tlan{color:#EF4A50}.ftxt h3.t-sobremesa{color:#FF6A2B}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .ftxt h3.t-cosme{color:#A11B44}:root:not([data-theme="dark"]) .ftxt h3.t-tawa-tlan{color:#BE1622}:root:not([data-theme="dark"]) .ftxt h3.t-sobremesa{color:#E9521F}}
 :root[data-theme="light"] .ftxt h3.t-cosme{color:#A11B44}:root[data-theme="light"] .ftxt h3.t-tawa-tlan{color:#BE1622}:root[data-theme="light"] .ftxt h3.t-sobremesa{color:#E9521F}
